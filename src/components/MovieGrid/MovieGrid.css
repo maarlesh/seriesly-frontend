@@ -1,0 +1,59 @@
+.movie-carousel {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  background-color: white;
+}
+
+.movie-carousel h2 {
+  color: #24243e;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-family: "Stack Sans Headline", sans-serif;
+}
+
+.movie-card {
+  /* padding: 10px; */
+  text-align: center;
+  outline: none;
+}
+
+.movie-card img {
+  width: 95%;
+  max-width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s;
+  margin: 0 auto;
+  display: block;
+}
+
+.movie-card img:hover {
+  transform: scale(1.08);
+}
+
+.movie-title {
+  margin-top: 12px;
+  color: black;
+  font-size: 1rem;
+  font-weight: 600;
+  word-wrap: break-word;
+}
+
+/* Slick carousel customization */
+.slick-prev:before,
+.slick-next:before {
+  color: #6c63ff;
+  font-size: 28px;
+}
+
+.slick-dots li button:before {
+  color: #6c63ff;
+}
+
+.slick-dots li.slick-active button:before {
+  color: #21d4fd;
+}

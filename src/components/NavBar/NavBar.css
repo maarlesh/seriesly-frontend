@@ -1,0 +1,79 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: #25253a;
+  color: #fff;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: #b0b0c5;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.search-icon:hover {
+  color: #fff;
+}
+
+.search-bar {
+  padding: 8px 16px 8px 40px; /* Extra left padding for icon */
+  border: none;
+  border-radius: 20px;
+  background: #3a3a54;
+  color: #fff;
+  font-size: 0.95rem;
+  width: 280px;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.search-bar::placeholder {
+  color: #b0b0c5;
+}
+
+.search-bar:focus {
+  background: #4a4a64;
+}
+
+.nav-links button {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 4px;
+  background: #6c63ff;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.99rem;
+  transition: background 0.2s;
+}
+
+.nav-links button.signup-btn {
+  background: #21d4fd;
+  color: #25253a;
+}
+
+.nav-links button:hover {
+  filter: brightness(0.95);
+}
