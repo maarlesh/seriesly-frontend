@@ -1,47 +1,20 @@
+import { useState, useEffect } from 'react';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import './MovieGrid.css';
 
-const sampleMovies = [
+const fallbackMovies = [
   {
     id: '1',
     title: 'Inception',
     imageUrl: 'https://artworks.thetvdb.com/banners/movies/291820/posters/gyqQpQh5pXn7lP4X9pysQ2keOXf.jpg',
   },
-  {
-    id: '2',
-    title: 'The Dark Knight',
-    imageUrl: 'https://artworks.thetvdb.com/banners/v4/movie/289/posters/67c8b5a2590a1.jpg',
-  },
-  {
-    id: '3',
-    title: 'Interstellar',
-    imageUrl: 'https://artworks.thetvdb.com/banners/movies/24744/posters/25487641.jpg',
-  },
-  {
-    id: '4',
-    title: 'Parasite',
-    imageUrl: 'https://artworks.thetvdb.com/banners/movies/1256/posters/1256.jpg',
-  },
-  {
-    id: '5',
-    title: 'Avengers: Endgame',
-    imageUrl: 'https://artworks.thetvdb.com/banners/v4/movie/289/posters/67c8b5a2590a1.jpg',
-  },
-  {
-    id: '6',
-    title: 'DUDE',
-    imageUrl: 'https://artworks.thetvdb.com/banners/v4/movie/369108/posters/68a8762de3d06.jpg',
-  },
-  {
-    id: '7',
-    title: 'Toy Story 4',
-    imageUrl: 'https://artworks.thetvdb.com/banners/movies/4892/posters/4892.jpg',
-  }
 ];
 
-const MovieGrid = ({caption}) => {
+const MovieGrid = ({caption, year}) => {
+  const [movies, setMovies] = useState(fallbackMovies);
+  const [loading, setLoading] = useState(true);
   const settings = {
     dots: true,
     infinite: true,
@@ -75,11 +48,43 @@ const MovieGrid = ({caption}) => {
     ],
   };
 
+  useEffect(() => {
+    let mounted = true;
+    async function fetchTrending() {
+      try {
+        const res = await fetch('http://localhost:3000/search/movies/filter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(year ? { year } : {}),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (mounted && json && Array.isArray(json.data)) {
+          const mapped = json.data.map((m) => ({
+            id: String(m.id),
+            title: m.name || m.title || '',
+            imageUrl: m.image
+              ? (m.image.startsWith('http') ? m.image : `https://artworks.thetvdb.com${m.image}`)
+              : '',
+          }));
+          setMovies(mapped);
+        }
+      } catch (err) {
+        console.error('Failed to fetch trending movies:', err);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    }
+    fetchTrending();
+    return () => { mounted = false; };
+  }, [year]);
+
   return (
     <div className="movie-carousel">
       <h2>{caption}</h2>
+      {loading && <div className="movie-loading">Loading...</div>}
       <Slider {...settings}>
-        {sampleMovies.map((movie) => (
+        {movies.map((movie) => (
           <div key={movie.id} className="movie-card">
             <img src={movie.imageUrl} alt={movie.title} />
             <div className="movie-title">{movie.title}</div>
