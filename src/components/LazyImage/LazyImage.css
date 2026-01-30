@@ -1,0 +1,10 @@
+.lazy-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lazy-placeholder {
+  background: #eee;
+}
